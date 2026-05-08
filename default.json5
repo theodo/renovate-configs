@@ -49,17 +49,20 @@
       enabled: false,
     },
     {
-      // group patch updates
+      // group patch updates -- highest priority: safest changes go first,
+      // so the branchConcurrentLimit budget is spent on low-risk PRs before
+      // riskier minors.
       matchUpdateTypes: ["patch"],
       matchCurrentVersion: ">=1.0.0",
       groupName: "all patches",
       groupSlug: "all-patch-updates",
-      prPriority: 0,
+      prPriority: 5,
       autoApprove: true,
       automerge: true,
     },
     {
-      // group minor updates of aws-sdk/*
+      // group minor updates of aws-sdk/* -- below patches but above
+      // ungrouped minors (one PR replaces ~20 individual ones).
       matchPackagePatterns: ["^@aws-sdk"],
       matchUpdateTypes: ["minor"],
       groupName: "aws-sdk minors",
