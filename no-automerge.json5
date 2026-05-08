@@ -8,9 +8,11 @@
   // Avoid destruction of CI credits
   // #################################
   rebaseWhen: 'never',
-  // PR opening limitations (just in case the job is not well setup)
-  branchConcurrentLimit: 1,   // cap: only 1 new PR per execution
-  prConcurrentLimit: 5,      // block when too many old PRs are still open
+  // PR opening limitations (just in case the job is not well setup).
+  // NOTE: branchConcurrentLimit must be > 1, otherwise a single open PR
+  // freezes the pipeline (especially here, since nothing auto-merges).
+  branchConcurrentLimit: 5,
+  prConcurrentLimit: 5,
 
   // ##########################################
   // Never upgrade *to* a pre-release version
@@ -35,17 +37,20 @@
       enabled: false,
     },
     {
-      // group patch updates
+      // group patch updates -- highest priority: safest changes go first,
+      // so the branchConcurrentLimit budget is spent on low-risk PRs before
+      // riskier minors.
       matchUpdateTypes: ['patch'],
       matchCurrentVersion: '>=1.0.0',
       groupName: 'all patches',
       groupSlug: 'all-patch-updates',
-      prPriority: 0,
+      prPriority: 5,
       autoApprove: false,
       automerge: false,
     },
     {
-      // group minor updates of aws-sdk/*
+      // group minor updates of aws-sdk/* -- below patches but above
+      // ungrouped minors (one PR replaces ~20 individual ones).
       matchPackagePatterns: ["^@aws-sdk"],
       matchUpdateTypes: ['minor'],
       groupName: 'aws-sdk minors',
