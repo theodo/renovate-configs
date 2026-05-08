@@ -8,9 +8,11 @@
   // Avoid destruction of CI credits
   // #################################
   rebaseWhen: 'never',
-  // PR opening limitations (just in case the job is not well setup)
-  branchConcurrentLimit: 1,   // cap: only 1 new PR per execution
-  prConcurrentLimit: 5,      // block when too many old PRs are still open
+  // PR opening limitations (just in case the job is not well setup).
+  // NOTE: branchConcurrentLimit must be > 1, otherwise a single open PR
+  // freezes the pipeline (especially here, since nothing auto-merges).
+  branchConcurrentLimit: 5,
+  prConcurrentLimit: 5,
 
   // ##########################################
   // Never upgrade *to* a pre-release version
