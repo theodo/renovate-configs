@@ -21,11 +21,6 @@
   ignoreUnstable: true,
 
   // ##########################################
-  // Add minimum release date to avoid undiscovered vulnerabilities
-  // ##########################################
-  minimumReleaseAge: "14 days",
-
-  // ##########################################
   // Delete and recreates the lock file once a week
   // ##########################################
   lockFileMaintenance: {
@@ -77,6 +72,11 @@
       matchUpdateTypes: ["minor", "patch", "pin", "digest"],
       autoApprove: false,
       automerge: false,
+    },
+    {
+      // catch-all: enforce minimum release age for all packages
+      matchPackageNames: ["*"],
+      minimumReleaseAge: "14 days",
     },
   ],
 }
